@@ -1,0 +1,6 @@
+.pending-page { display: flex; min-height: 100vh; align-items: center; justify-content: center; background: #f5f6f8; padding: 20px; }
+.pending-card { width: 100%; max-width: 460px; background: #fff; padding: 40px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.12); text-align: center; }
+.title { font-weight: 600; margin-bottom: 20px; }
+.message { font-size: 15px; color: #555; margin-bottom: 10px; }
+.modal-container { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.35); }
+.modal-box { background: #fff; width: 460px; max-width: calc(100vw - 40px); padding: 26px; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.55); }

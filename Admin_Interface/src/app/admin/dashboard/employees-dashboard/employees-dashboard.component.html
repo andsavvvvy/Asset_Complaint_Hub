@@ -1,0 +1,75 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+
+        <h2 class="mb-3">Employees, Departments & Assets</h2>
+
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item"><a class="nav-link" [class.active]="activeTab==='employees'" (click)="activeTab='employees'" style="cursor:pointer">Employees</a></li>
+            <li class="nav-item"><a class="nav-link" [class.active]="activeTab==='departments'" (click)="activeTab='departments'" style="cursor:pointer">Departments</a></li>
+            <li class="nav-item"><a class="nav-link" [class.active]="activeTab==='assets'" (click)="activeTab='assets'" style="cursor:pointer">Assets</a></li>
+        </ul>
+
+        <div *ngIf="activeTab==='employees'">
+            <div class="form-box mb-3">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <input class="form-control" [(ngModel)]="emplSearch" placeholder="Search employees..." (input)="filterEmployees()" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-box">
+                <table mat-table [dataSource]="pagedEmployees" class="table w-100">
+                    <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef="let e">{{ e.name }}</td></ng-container>
+                    <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef>Email</th><td mat-cell *matCellDef="let e">{{ e.email }}</td></ng-container>
+                    <ng-container matColumnDef="department"><th mat-header-cell *matHeaderCellDef>Department</th><td mat-cell *matCellDef="let e">{{ e.department?.name }}</td></ng-container>
+                    <ng-container matColumnDef="role"><th mat-header-cell *matHeaderCellDef>Role</th><td mat-cell *matCellDef="let e">{{ e.role }}</td></ng-container>
+                    <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Active</th><td mat-cell *matCellDef="let e">{{ e.isActive ? 'Yes' : 'No' }}</td></ng-container>
+                    <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="text-center">Actions</th><td mat-cell *matCellDef="let e" class="text-center"><button class="btn btn-sm btn-primary" (click)="viewEmployee(e)">Details</button></td></ng-container>
+                    <tr mat-header-row *matHeaderRowDef="emplColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: emplColumns"></tr>
+                </table>
+                <mat-paginator [length]="filteredEmployees.length" [pageSize]="emplPageSize" [pageIndex]="emplPageIndex" [pageSizeOptions]="[5,10,15]" (page)="onEmplPage($event)"></mat-paginator>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab==='departments'">
+            <div class="d-flex justify-content-end mb-3">
+                <button class="btn btn-success" (click)="addDept()">+ Add Department</button>
+            </div>
+            <div class="form-box">
+                <table mat-table [dataSource]="departments" class="table w-100">
+                    <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef="let d">{{ d.name }}</td></ng-container>
+                    <ng-container matColumnDef="responsible"><th mat-header-cell *matHeaderCellDef>Responsible</th><td mat-cell *matCellDef="let d">{{ d.responsible?.name || '—' }}</td></ng-container>
+                    <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="text-center">Actions</th><td mat-cell *matCellDef="let d" class="text-center">
+                        <div class="copy-actions"><button class="btn btn-sm btn-primary" (click)="viewDept(d)">Details</button><button class="btn btn-sm btn-warning" (click)="editDept(d)">Edit</button><button class="btn btn-sm btn-danger" (click)="deleteDept(d)">Delete</button></div>
+                    </td></ng-container>
+                    <tr mat-header-row *matHeaderRowDef="deptColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: deptColumns"></tr>
+                </table>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab==='assets'">
+            <div class="d-flex justify-content-between mb-3">
+                <input class="form-control w-50" [(ngModel)]="assetSearch" placeholder="Search assets..." (input)="filterAssets()" />
+                <button class="btn btn-success" (click)="addAsset()">+ Add Asset</button>
+            </div>
+            <div class="form-box">
+                <table mat-table [dataSource]="pagedAssets" class="table w-100">
+                    <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef="let a">{{ a.name }}</td></ng-container>
+                    <ng-container matColumnDef="serialNumber"><th mat-header-cell *matHeaderCellDef>Serial Number</th><td mat-cell *matCellDef="let a">{{ a.serialNumber }}</td></ng-container>
+                    <ng-container matColumnDef="employee"><th mat-header-cell *matHeaderCellDef>Assigned To</th><td mat-cell *matCellDef="let a">{{ a.employee?.name }}</td></ng-container>
+                    <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="text-center">Actions</th><td mat-cell *matCellDef="let a" class="text-center">
+                        <div class="copy-actions"><button class="btn btn-sm btn-primary" (click)="viewAsset(a)">Details</button><button class="btn btn-sm btn-warning" (click)="editAsset(a)">Edit</button><button class="btn btn-sm btn-danger" (click)="deleteAsset(a)">Delete</button></div>
+                    </td></ng-container>
+                    <tr mat-header-row *matHeaderRowDef="assetColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: assetColumns"></tr>
+                </table>
+                <mat-paginator [length]="filteredAssets.length" [pageSize]="assetPageSize" [pageIndex]="assetPageIndex" [pageSizeOptions]="[5,10,15]" (page)="onAssetPage($event)"></mat-paginator>
+            </div>
+        </div>
+
+    </div>
+</div>

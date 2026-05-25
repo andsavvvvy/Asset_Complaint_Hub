@@ -1,0 +1,34 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+
+        <h2 class="mb-4">My Assets</h2>
+
+        <div *ngIf="isLoading" class="text-muted">Loading assets...</div>
+
+        <div *ngIf="!isLoading && assets.length === 0" class="form-box">
+            <p class="text-muted mb-0">No assets assigned to you.</p>
+        </div>
+
+        <div class="row g-3" *ngIf="!isLoading">
+            <div class="col-md-4" *ngFor="let a of assets">
+                <div class="asset-card">
+                    <div style="font-size:2rem; margin-bottom:8px;">{{ getAssetIcon(a.name) }}</div>
+                    <div class="fw-bold">{{ a.name }}</div>
+                    <div class="text-muted small">SN: {{ a.serialNumber }}</div>
+
+                    <div class="mt-2" *ngIf="getActiveCount(a.id) > 0">
+                        <span class="status-badge status-IN_PROGRESS">{{ getActiveLabel(a.id) }}</span>
+                    </div>
+                    <div class="mt-2" *ngIf="getActiveCount(a.id) === 0">
+                        <span class="text-success small">✓ No active complaints</span>
+                    </div>
+
+                    <button class="btn btn-sm btn-success mt-3" (click)="reportProblem(a)">Report Problem</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

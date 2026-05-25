@@ -1,0 +1,10 @@
+.sidebar { width: 240px; height: 100vh; background: #245f4a; color: #f1f5f3; padding: 20px 12px; position: fixed; left: 0; top: 0; overflow-y: auto; transition: width 0.3s ease; font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif; }
+.sidebar.collapsed { width: 70px; }
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sidebar-header h4 { font-size: 1.05rem; font-weight: 600; color: #e6f2ee; }
+.sidebar-header .btn { border-color: rgba(255,255,255,0.4); color: #fff; }
+.sidebar-menu { margin-top: 24px; }
+.sidebar-menu .nav-link { color: #d8ebe4; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; display: flex; align-items: center; gap: 12px; font-size: 0.95rem; transition: background 0.2s ease, color 0.2s ease; }
+.sidebar-menu .nav-link:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar-menu .active { background: rgba(255,255,255,0.22); color: #fff !important; font-weight: 500; }
+.sidebar-menu .icon { font-size: 1.15rem; line-height: 1; }

@@ -1,0 +1,48 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+
+        <h2 class="mb-4">Report a Problem</h2>
+
+        <div class="form-box" style="max-width:650px">
+            <form #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+                <div class="mb-3">
+                    <label class="form-label">Asset *</label>
+                    <select class="form-select" name="assetId" [(ngModel)]="selectedAssetId" required #assetRef="ngModel">
+                        <option [ngValue]="null">-- Select Asset --</option>
+                        <option *ngFor="let a of assets" [ngValue]="a.id">{{ a.name }} (SN: {{ a.serialNumber }})</option>
+                    </select>
+                    <div *ngIf="assetRef.invalid && assetRef.touched" class="text-danger small">Required.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Title *</label>
+                    <input class="form-control" name="title" [(ngModel)]="title" required #titleRef="ngModel" placeholder="Brief summary of the issue" />
+                    <div *ngIf="titleRef.invalid && titleRef.touched" class="text-danger small">Required.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description *</label>
+                    <textarea class="form-control" name="description" [(ngModel)]="description" required #descRef="ngModel" rows="5" placeholder="Describe the problem in detail..."></textarea>
+                    <div *ngIf="descRef.invalid && descRef.touched" class="text-danger small">Required.</div>
+                </div>
+
+                <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+                    <button type="submit" class="btn btn-success px-4" [disabled]="loading">{{ loading ? 'Submitting...' : 'Submit Complaint' }}</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="showSuccessModal" class="modal-backdrop"></div>
+<div *ngIf="showSuccessModal" class="modal-container">
+    <div class="modal-box">
+        <h4 class="text-success mb-3">Complaint Submitted</h4>
+        <p>Your complaint has been submitted successfully and is now in <strong>NEW</strong> status. You will be notified as it progresses.</p>
+        <div class="text-end mt-4"><button class="btn btn-success" (click)="goToComplaints()">View My Complaints</button></div>
+    </div>
+</div>

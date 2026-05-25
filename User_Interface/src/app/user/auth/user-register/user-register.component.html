@@ -1,0 +1,72 @@
+<div class="register-page">
+    <div class="register-card">
+        <h2 class="text-center mb-4">Create Account</h2>
+
+        <form #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Full Name *</label>
+                <input class="form-control" name="name" [(ngModel)]="model.name" required #nameRef="ngModel" />
+                <div *ngIf="nameRef.invalid && nameRef.touched" class="text-danger small">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" name="email" [(ngModel)]="model.email" required #emailRef="ngModel" />
+                <div *ngIf="emailRef.invalid && emailRef.touched" class="text-danger small">Valid email required.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone *</label>
+                <input class="form-control" name="phone" [(ngModel)]="model.phone" required #phoneRef="ngModel" />
+                <div *ngIf="phoneRef.invalid && phoneRef.touched" class="text-danger small">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Department *</label>
+                <select class="form-select" name="deptId" [(ngModel)]="model.deptId" required #deptRef="ngModel">
+                    <option [ngValue]="null">-- Select Department --</option>
+                    <option *ngFor="let d of departments" [ngValue]="d.id">{{ d.name }}</option>
+                </select>
+                <div *ngIf="deptRef.invalid && deptRef.touched" class="text-danger small">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password *</label>
+                <input type="password" class="form-control" name="password" [(ngModel)]="model.password" required #passRef="ngModel" />
+                <div *ngIf="passRef.invalid && passRef.touched" class="text-danger small">Required.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirm Password *</label>
+                <input type="password" class="form-control" name="confirmPassword" [(ngModel)]="model.confirmPassword" required #confirmRef="ngModel" />
+                <div *ngIf="confirmRef.invalid && confirmRef.touched" class="text-danger small">Required.</div>
+                <div *ngIf="passwordMismatch" class="text-danger small">Passwords do not match.</div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Upload ID Document (PDF / Image) *</label>
+                <input type="file" class="form-control" accept="application/pdf,image/*" (change)="onFileSelected($event)" />
+                <div *ngIf="!idScan && f.submitted" class="text-danger small">ID document required.</div>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+            <div class="d-flex justify-content-between gap-2">
+                <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+                <button type="submit" class="btn btn-success px-4" [disabled]="loading">{{ loading ? 'Creating...' : 'Create Account' }}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div *ngIf="showSuccessModal" class="modal-backdrop"></div>
+<div *ngIf="showSuccessModal" class="modal-container">
+    <div class="modal-box">
+        <h4 class="text-success mb-3">Account Created</h4>
+        <p>Your account has been created and is pending verification by an administrator.</p>
+        <div class="text-end mt-4"><button class="btn btn-success" (click)="goToLogin()">Go to Login</button></div>
+    </div>
+</div>
+
+<div *ngIf="showDuplicateModal" class="modal-backdrop"></div>
+<div *ngIf="showDuplicateModal" class="modal-container">
+    <div class="modal-box">
+        <h4 class="text-danger mb-3">Duplicate Account</h4>
+        <p>An account with this name or email already exists.</p>
+        <div class="text-end mt-4"><button class="btn btn-secondary" (click)="closeDuplicateModal()">OK</button></div>
+    </div>
+</div>

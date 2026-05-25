@@ -1,0 +1,20 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area" *ngIf="dept">
+        <div class="page-header">
+            <h2>Department: {{ dept.name }}</h2>
+            <div class="d-flex gap-2"><button class="btn btn-secondary" (click)="back()">Back</button><button class="btn btn-warning" (click)="edit()">Edit</button></div>
+        </div>
+        <div class="form-box" style="max-width:600px">
+            <div class="mb-2"><small class="text-muted">Responsible</small><div>{{ dept.responsible?.name || 'Not assigned' }}</div></div>
+            <div class="mb-2"><small class="text-muted">Members</small><div>{{ members.length }} employee(s)</div></div>
+        </div>
+        <div class="form-box mt-3" *ngIf="members.length > 0">
+            <h5>Members</h5>
+            <ul class="list-unstyled mt-2">
+                <li *ngFor="let m of members" class="mb-1">{{ m.name }} — {{ m.email }} ({{ m.role }})</li>
+            </ul>
+        </div>
+    </div>
+</div>

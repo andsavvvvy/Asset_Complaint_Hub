@@ -1,0 +1,38 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+
+    <div class="sidebar-header d-flex align-items-center justify-content-between">
+        <h4 class="m-0" *ngIf="!collapsed">Admin Panel</h4>
+        <button class="btn btn-outline-light btn-sm" (click)="toggleSidebar()">
+            <span *ngIf="collapsed">⫸</span>
+            <span *ngIf="!collapsed">⫷</span>
+        </button>
+    </div>
+
+    <ul class="nav flex-column sidebar-menu mt-3">
+
+        <li class="nav-item">
+            <a routerLink="/admin/dashboard/complaints" routerLinkActive="active" class="nav-link">
+                📋 <span *ngIf="!collapsed">All Complaints</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a routerLink="/admin/dashboard/stats" routerLinkActive="active" class="nav-link">
+                📊 <span *ngIf="!collapsed">Stats & Reports</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a routerLink="/admin/dashboard/employees" routerLinkActive="active" class="nav-link">
+                👥 <span *ngIf="!collapsed">Employees & Assets</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a routerLink="/admin/dashboard/pending-accounts" routerLinkActive="active" class="nav-link">
+                ⏳ <span *ngIf="!collapsed">Pending Accounts</span>
+            </a>
+        </li>
+
+    </ul>
+</div>

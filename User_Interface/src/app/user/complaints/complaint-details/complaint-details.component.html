@@ -1,0 +1,71 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area" *ngIf="complaint">
+
+        <div class="page-header">
+            <h2>Complaint {{ formatId(complaint.id) }} — {{ complaint.title }}</h2>
+            <button class="btn btn-secondary" (click)="back()">Back to Complaints</button>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="form-box">
+                    <h5 class="mb-3">Complaint Details</h5>
+                    <div class="row mb-2">
+                        <div class="col-md-6"><small class="text-muted">Title</small><div class="fw-bold">{{ complaint.title }}</div></div>
+                        <div class="col-md-6"><small class="text-muted">Status</small><div><span class="status-badge" [ngClass]="'status-' + complaint.status">{{ complaint.status }}</span></div></div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-6"><small class="text-muted">Asset</small><div>{{ complaint.asset?.name }} (SN: {{ complaint.asset?.serialNumber }})</div></div>
+                        <div class="col-md-6"><small class="text-muted">Created</small><div>{{ complaint.createdAt | date:'dd MMM yyyy, HH:mm' }}</div></div>
+                    </div>
+                    <div><small class="text-muted">Description</small><div>{{ complaint.description }}</div></div>
+                </div>
+
+                <div class="form-box mt-3">
+                    <h5 class="mb-3">Comments ({{ comments.length }})</h5>
+                    <div *ngFor="let c of comments" class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:40px;height:40px;min-width:40px;background:#245f4a;font-size:0.85rem;">
+                            {{ getInitials(c.employee?.name) }}
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ c.employee?.name }}</strong>
+                                    <span *ngIf="c.employee?.role === 'ADMIN'" class="badge bg-warning text-dark ms-2">ADMIN</span>
+                                    <span *ngIf="c.employee?.role === 'DEPT_RESPONSIBLE'" class="badge bg-info text-dark ms-2">DEPT_RESPONSIBLE</span>
+                                </div>
+                                <small class="text-muted">{{ c.createdAt | date:'dd MMM yyyy, HH:mm' }}</small>
+                            </div>
+                            <div class="mt-1">{{ c.message }}</div>
+                        </div>
+                    </div>
+                    <div *ngIf="comments.length === 0" class="text-muted">No comments yet.</div>
+                    <div class="d-flex gap-2 mt-3">
+                        <input class="form-control" [(ngModel)]="newComment" placeholder="Write a comment..." (keyup.enter)="addComment()" />
+                        <button class="btn btn-success" (click)="addComment()" [disabled]="!newComment.trim()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-box">
+                    <h5 class="mb-3">Workflow</h5>
+                    <div *ngFor="let status of statusOptions" class="d-flex gap-2 mb-3">
+                        <div class="rounded-circle" [style.width.px]="16" [style.height.px]="16" [style.min-width.px]="16" [style.margin-top.px]="3"
+                            [style.background]="isWorkflowActive(status) ? '#245f4a' : '#ddd'"></div>
+                        <div>
+                            <div class="fw-bold" [class.text-muted]="!isWorkflowActive(status)">{{ status }}</div>
+                            <small *ngIf="getWorkflowEntry(status) as wf" class="text-muted">
+                                {{ wf.employee?.name }} &middot; {{ wf.changedAt | date:'dd MMM yyyy, HH:mm' }}
+                            </small>
+                            <small *ngIf="!isWorkflowActive(status)" class="text-muted">Pending</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

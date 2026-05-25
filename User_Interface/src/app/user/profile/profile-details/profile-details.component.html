@@ -1,0 +1,48 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+
+        <div class="page-header">
+            <h2>My Profile</h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary" (click)="editProfile()">Edit Information</button>
+                <button class="btn btn-secondary" (click)="changePassword()">Change Password</button>
+            </div>
+        </div>
+
+        <div *ngIf="isLoading" class="text-muted">Loading...</div>
+
+        <div *ngIf="!isLoading && employee" class="form-box" style="max-width:600px">
+            <div class="row mb-3">
+                <div class="col-md-6"><small class="text-muted">Name</small><div class="fw-bold">{{ employee.name }}</div></div>
+                <div class="col-md-6"><small class="text-muted">Email</small><div>{{ employee.email }}</div></div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6"><small class="text-muted">Phone</small><div>{{ employee.phone || '—' }}</div></div>
+                <div class="col-md-6"><small class="text-muted">Department</small><div>{{ employee.department?.name }}</div></div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6"><small class="text-muted">Role</small><div><span class="badge bg-primary">{{ employee.role }}</span></div></div>
+                <div class="col-md-6"><small class="text-muted">Account Status</small><div>
+                    <span class="badge" [ngClass]="{'bg-success': employee.accountStatus==='APPROVED', 'bg-warning text-dark': employee.accountStatus==='PENDING', 'bg-danger': employee.accountStatus==='REJECTED'}">{{ employee.accountStatus }}</span>
+                </div></div>
+            </div>
+            <div class="mb-3"><small class="text-muted">Member Since</small><div>{{ employee.createdAt | date:'dd MMM yyyy' }}</div></div>
+            <button class="btn btn-outline-info btn-sm" (click)="downloadIdScan()">Download ID Document</button>
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="showPasswordModal" class="modal-backdrop"></div>
+<div *ngIf="showPasswordModal" class="modal-container">
+    <div class="modal-box">
+        <h4>Change Password</h4>
+        <p class="mt-3">Changing your password will place your account into <strong>pending verification</strong>. An administrator must approve before you can log in again.</p>
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <button class="btn btn-secondary" (click)="showPasswordModal = false">Cancel</button>
+            <button class="btn btn-primary" (click)="confirmPasswordChange()">Continue to Reset</button>
+        </div>
+    </div>
+</div>

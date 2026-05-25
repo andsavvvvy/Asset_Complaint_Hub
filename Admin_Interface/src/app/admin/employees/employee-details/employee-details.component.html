@@ -1,0 +1,125 @@
+<app-header></app-header>
+<div class="admin-layout d-flex">
+    <app-sidebar></app-sidebar>
+    <div class="content-area" *ngIf="employee">
+
+        <div class="page-header">
+            <h2>Employee: {{ employee.name }}</h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-secondary" (click)="back()">Back</button>
+                <button class="btn btn-danger btn-sm" (click)="showDeleteModal = true">Delete</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-box">
+                    <h5 class="mb-3">Account Info</h5>
+                    <div class="mb-2"><small class="text-muted">Name</small>
+                        <div class="fw-bold">{{ employee.name }}</div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Email</small>
+                        <div>{{ employee.email }}</div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Phone</small>
+                        <div>{{ employee.phone || '—' }}</div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Department</small>
+                        <div>{{ employee.department.name }}</div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Role</small>
+                        <div><span class="badge bg-primary">{{ employee.role }}</span></div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Account Status</small>
+                        <div>
+                            <span class="badge"
+                                [ngClass]="{'bg-warning text-dark': employee.accountStatus==='PENDING', 'bg-success': employee.accountStatus==='APPROVED', 'bg-danger': employee.accountStatus==='REJECTED'}">{{
+                                employee.accountStatus }}</span>
+                        </div>
+                    </div>
+                    <div class="mb-2"><small class="text-muted">Active</small>
+                        <div>{{ employee.isActive ? 'Yes' : 'No' }}</div>
+                    </div>
+                    <div><small class="text-muted">Registered</small>
+                        <div>{{ employee.createdAt | date:'dd MMM yyyy, HH:mm' }}</div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex gap-2 mb-3">
+                        <button class="btn btn-success btn-sm" (click)="approve()"
+                            *ngIf="employee.accountStatus !== 'APPROVED'">Approve</button>
+                        <button class="btn btn-danger btn-sm" (click)="reject()"
+                            *ngIf="employee.accountStatus !== 'REJECTED'">Reject</button>
+                        <button class="btn btn-info btn-sm" (click)="downloadIdScan()">Download ID Scan</button>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small">Change Role</label>
+                            <div class="d-flex gap-1">
+                                <select class="form-select form-select-sm" [(ngModel)]="selectedRole">
+                                    <option value="USER">USER</option>
+                                    <option value="DEPT_RESPONSIBLE">DEPT_RESPONSIBLE</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                                <button class="btn btn-sm btn-primary" (click)="changeRole()">Save</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small">Change Department</label>
+                            <div class="d-flex gap-1">
+                                <select class="form-select form-select-sm" [(ngModel)]="selectedDeptId">
+                                    <option *ngFor="let d of departments" [ngValue]="d.id">{{ d.name }}</option>
+                                </select>
+                                <button class="btn btn-sm btn-primary" (click)="changeDepartment()">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-box">
+                    <h5 class="mb-3">Assigned Assets ({{ assets.length }})</h5>
+                    <div *ngIf="assets.length === 0" class="text-muted">No assets assigned.</div>
+                    <div *ngFor="let a of assets"
+                        class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <div class="fw-bold">{{ a.name }}</div>
+                            <small class="text-muted">SN: {{ a.serialNumber }}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" (click)="viewAsset(a)">View</button>
+                    </div>
+                </div>
+
+                <div class="form-box mt-3">
+                    <h5 class="mb-3">Complaints ({{ complaints.length }})</h5>
+                    <div *ngIf="complaints.length === 0" class="text-muted">No complaints.</div>
+                    <div *ngFor="let c of complaints"
+                        class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <div class="fw-bold">#C-{{ c.id.toString().padStart(3, '0') }} — {{ c.title }}</div>
+                            <span class="status-badge" [ngClass]="'status-' + c.status">{{ c.status }}</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" (click)="viewComplaint(c)">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="showDeleteModal" class="modal-backdrop"></div>
+<div *ngIf="showDeleteModal" class="modal-container">
+    <div class="modal-box">
+        <h4 class="text-danger">Delete Employee</h4>
+        <p>Are you sure you want to delete <strong>{{ employee?.name }}</strong>? This will also delete their assets,
+            complaints, and comments.</p>
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-secondary" (click)="showDeleteModal = false">Cancel</button>
+            <button class="btn btn-danger" (click)="deleteEmployee()">Delete</button>
+        </div>
+    </div>
+</div>

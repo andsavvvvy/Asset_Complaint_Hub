@@ -1,0 +1,5 @@
+.register-page { display: flex; justify-content: center; align-items: center; background: #f7f9fc; padding: 20px; min-height: 100vh; }
+.register-card { background: #fff; width: 100%; max-width: 600px; padding: 36px 40px; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; }
+.modal-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1100; }
+.modal-box { width: 420px; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 10px 35px rgba(0,0,0,0.35); }

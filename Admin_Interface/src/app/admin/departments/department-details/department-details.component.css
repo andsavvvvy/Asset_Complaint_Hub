@@ -1,0 +1,20 @@
+html, body { overflow-x: hidden; }
+.admin-layout { width: 100%; }
+app-sidebar { width: 250px; position: fixed; left: 0; top: 0; }
+.content-area { margin-left: 250px; width: calc(100% - 250px); padding: 25px; background: #f5f6f8; overflow-y: auto; box-sizing: border-box; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.form-box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); margin-bottom: 20px; }
+.copy-actions { display: flex; gap: 0.5rem; justify-content: center; }
+.status-badge { padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+.status-NEW { background: #e3f2fd; color: #1565c0; }
+.status-IN_REVIEW { background: #fff3e0; color: #e65100; }
+.status-IN_PROGRESS { background: #fce4ec; color: #c62828; }
+.status-RESOLVED { background: #e8f5e9; color: #2e7d32; }
+.status-CLOSED { background: #f3e5f5; color: #6a1b9a; }
+.status-REJECTED { background: #ffebee; color: #b71c1c; }
+.stat-card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; }
+.stat-card h3 { margin: 0; font-size: 2rem; font-weight: 700; }
+.stat-card p { margin: 5px 0 0; font-size: 0.85rem; color: #666; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; }
+.modal-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1100; }
+.modal-box { width: 420px; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 10px 35px rgba(0,0,0,0.35); }
